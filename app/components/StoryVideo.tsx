@@ -142,7 +142,7 @@ export default function StoryVideo() {
         {/* cinematic frame */}
         <div
           ref={wrapRef}
-          className={`group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl bg-navy-900 shadow-[0_50px_130px_-45px_rgba(37,99,235,0.55)] ring-1 ring-white/10 transition-all duration-1000 ease-out [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:h-full [&_iframe]:w-full [&_iframe]:scale-[1.02] ${
+          className={`group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl bg-navy-900 shadow-[0_50px_130px_-45px_rgba(37,99,235,0.55)] ring-1 ring-white/10 transition-all duration-1000 ease-out [&_iframe]:absolute [&_iframe]:left-0 [&_iframe]:-top-[22%] [&_iframe]:h-[145%] [&_iframe]:w-full ${
             revealed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
