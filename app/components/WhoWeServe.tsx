@@ -143,7 +143,7 @@ export default function WhoWeServe() {
           <h2 className="font-display mt-5 max-w-xl text-[clamp(2rem,4vw,3.2rem)] font-medium leading-[1.05] tracking-tight text-white">
             One Source.
             <br />
-            <span className="kw">Every Altitude.</span>
+            <span className="text-blue">Every Altitude.</span>
           </h2>
           <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-muted-dk">
             Whether it&apos;s rated for the ocean floor or low-earth orbit, the part already has a
@@ -230,7 +230,6 @@ export default function WhoWeServe() {
                 <p className="font-display relative mt-3 text-[14px] font-medium leading-tight text-white">
                   {v.label}
                 </p>
-                <p className="relative mt-1.5 text-[12px] leading-snug text-muted-dk">{v.copy}</p>
                 <span className="relative mt-3 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-wide text-blue transition-transform duration-300 group-hover:scale-105">
                   {v.tag}
                 </span>
@@ -252,7 +251,6 @@ export default function WhoWeServe() {
               </span>
               <div>
                 <p className="font-display text-[15px] font-medium text-white">{v.label}</p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted-dk">{v.copy}</p>
                 <span className="mt-2 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-blue">
                   {v.tag}
                 </span>

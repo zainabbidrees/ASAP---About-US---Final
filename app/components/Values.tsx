@@ -150,7 +150,7 @@ export default function Values() {
         <div ref={registerReveal} className="value-heading flex flex-col items-center text-center">
           <span className="eyebrow">Our Values</span>
           <h2 className="font-display mt-5 max-w-2xl text-[clamp(1.9rem,3.6vw,2.9rem)] font-medium leading-[1.1] tracking-tight text-ink">
-            The Principles Behind <span className="kw">Every Shipment.</span>
+            The Principles Behind <span className="text-blue">Every Shipment.</span>
           </h2>
         </div>
 
@@ -227,8 +227,8 @@ export default function Values() {
             </svg>
 
             <div className="mt-2 w-full max-w-2xl rounded-2xl border border-line bg-bg-soft px-6 py-6 text-center">
-              <span className="eyebrow">Our Promise</span>
-              <div className="mx-auto mt-4 grid grid-cols-1 gap-x-10 gap-y-2.5 text-left sm:inline-grid sm:grid-cols-2">
+              <span className="eyebrow block">Our Promise</span>
+              <div className="mx-auto mt-4 grid w-fit grid-cols-1 gap-x-10 gap-y-2.5 text-left sm:grid-cols-2">
                 {[
                   "Certified paperwork, every time.",
                   "On-time delivery, no excuses.",

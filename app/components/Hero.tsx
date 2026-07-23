@@ -18,12 +18,10 @@ export default function Hero() {
           <div>
             <span className="eyebrow hero-text" style={{ "--d": 250, "--y": "14px" } as React.CSSProperties}>About ASAP Aerospace &amp; Defense</span>
             <h1 className="font-display hero-text mt-5 text-[clamp(2.3rem,4.3vw,3.55rem)] font-medium leading-[1.08] tracking-tight text-ink" style={{ "--d": 340, "--y": "20px" } as React.CSSProperties}>
-              Trusted On The Flight Line
-              <br />
-              For Over 17 Years.
+              17 Years On The Flight Line.
             </h1>
-            <p className="hero-text mt-5 max-w-lg text-[16.5px] leading-relaxed text-muted" style={{ "--d": 440, "--y": "16px" } as React.CSSProperties}>
-              Independent since 2009. Certified and traceable on every order.
+            <p className="hero-text mt-5 w-full text-[16.5px] leading-relaxed text-muted" style={{ "--d": 440, "--y": "16px" } as React.CSSProperties}>
+              Independent since 2009 and AS9120B certified, we ship traceable, audit-ready parts for every defense and aerospace program worldwide, no exceptions.
             </p>
           </div>
 
@@ -50,7 +48,7 @@ export default function Hero() {
             <p className="mt-4 text-[14px] leading-relaxed text-muted">
               Trusted by everyone from major air carriers to the U.S. Department of Defense.
             </p>
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
+            <div className="mt-4 flex items-center border-t border-slate-100 pt-3.5">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-ink">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
@@ -58,7 +56,6 @@ export default function Hero() {
                 </span>
                 24/7 AOG desk
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-wide text-blue">CAGE 6RE77</span>
             </div>
           </div>
         </div>
@@ -71,8 +68,8 @@ export default function Hero() {
             style={{ "--d": 150 } as React.CSSProperties}
           >
             <Image
-              src="/photos/staff-desk.webp"
-              alt="ASAP sourcing specialists reviewing an order"
+              src="/photos/facility-front.png"
+              alt="ASAP Semiconductor headquarters exterior"
               fill
               priority
               sizes="(max-width: 768px) 100vw, 740px"
@@ -96,8 +93,8 @@ export default function Hero() {
             style={{ "--d": 150 } as React.CSSProperties}
           >
             <Image
-              src="/photos/team-packing.webp"
-              alt="ASAP fulfillment team preparing a traceable shipment"
+              src="/photos/staff-desk.webp"
+              alt="ASAP sourcing specialists reviewing an order"
               fill
               sizes="(max-width: 768px) 100vw, 460px"
               className="object-cover transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:scale-[1.05]"

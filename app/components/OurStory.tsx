@@ -112,7 +112,7 @@ export default function OurStory() {
           style={{ transitionDelay: "120ms" }}
         >
           <Image
-            src="/photos/facility-exterior.jpg"
+            src="https://cdn.asapsemi.com/asapsemi/web/content/assets/images/what-we-section-04.jpg"
             alt="ASAP Semiconductor headquarters in Anaheim, California"
             fill
             sizes="(max-width: 1024px) 100vw, 560px"

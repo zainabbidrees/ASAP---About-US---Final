@@ -24,7 +24,7 @@ export default function PartnerWithAsap() {
         <h2 className="font-display mt-5 text-[clamp(2.1rem,4.4vw,3.4rem)] font-medium leading-[1.06] tracking-tight text-white">
           Let&rsquo;s Get Your
           <br />
-          Parts <span className="kw">Moving.</span>
+          Parts <span className="text-blue">Moving.</span>
         </h2>
         <p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted-dk">
           You get more than parts, a team that answers, delivers on time, and stands behind every

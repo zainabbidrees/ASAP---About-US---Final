@@ -25,7 +25,7 @@ const BRANDS = [
 
 function LogoChip({ b }: { b: (typeof BRANDS)[number] }) {
   return (
-    <div className="group mx-2.5 flex h-[76px] w-[196px] shrink-0 items-center justify-center rounded-2xl border border-line bg-white px-7 shadow-[0_12px_30px_-18px_rgba(12,18,32,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/30 hover:shadow-[0_24px_46px_-18px_rgba(37,99,235,0.42)]">
+    <div className="group mx-2.5 flex h-[76px] w-[196px] shrink-0 items-center justify-center rounded-2xl border border-line bg-white px-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/30">
       <Image
         src={`/brands/${b.file}.webp`}
         alt={b.name}

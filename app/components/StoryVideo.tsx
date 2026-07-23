@@ -18,9 +18,7 @@ export default function StoryVideo() {
   const playerRef = useRef<any>(null);
 
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const [showFallback, setShowFallback] = useState(false);
 
   /* ---- load the IFrame Player API (privacy host) + build the player ---- */
   useEffect(() => {
@@ -49,12 +47,6 @@ export default function StoryVideo() {
           onReady: (e: any) => {
             e.target.mute();
             setReady(true);
-          },
-          onStateChange: (e: any) => {
-            const state = window.YT?.PlayerState;
-            if (!state) return;
-            if (e.data === state.PLAYING) setPlaying(true);
-            else if (e.data === state.PAUSED || e.data === state.ENDED) setPlaying(false);
           },
         },
       });
@@ -109,23 +101,6 @@ export default function StoryVideo() {
     return () => io.disconnect();
   }, [ready]);
 
-  /* ---- only surface a play button if autoplay genuinely hasn't started ---- */
-  useEffect(() => {
-    if (!revealed || playing) {
-      setShowFallback(false);
-      return;
-    }
-    const t = setTimeout(() => setShowFallback(true), 1600);
-    return () => clearTimeout(t);
-  }, [revealed, playing]);
-
-  function manualPlay() {
-    try {
-      playerRef.current?.mute?.();
-      playerRef.current?.playVideo?.();
-    } catch {}
-  }
-
   return (
     <section className="relative overflow-hidden bg-navy-950 pt-12 pb-16 md:pt-14 md:pb-24">
       {/* soft cinematic glow behind the frame */}
@@ -142,32 +117,16 @@ export default function StoryVideo() {
         {/* cinematic frame */}
         <div
           ref={wrapRef}
-          className={`group relative mt-10 aspect-video w-full overflow-hidden rounded-2xl bg-navy-900 shadow-[0_50px_130px_-45px_rgba(37,99,235,0.55)] ring-1 ring-white/10 transition-all duration-1000 ease-out [&_iframe]:absolute [&_iframe]:left-0 [&_iframe]:-top-[22%] [&_iframe]:h-[145%] [&_iframe]:w-full ${
+          className={`relative mt-10 aspect-video w-full overflow-hidden rounded-2xl bg-navy-900 shadow-[0_50px_130px_-45px_rgba(37,99,235,0.55)] ring-1 ring-white/10 transition-all duration-1000 ease-out [&_iframe]:pointer-events-none [&_iframe]:absolute [&_iframe]:left-0 [&_iframe]:-top-[22%] [&_iframe]:h-[145%] [&_iframe]:w-full ${
             revealed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
-          {/* the API turns this into the <iframe> */}
-          <div ref={holderRef} className="absolute inset-0 h-full w-full" />
+          {/* the API turns this into the <iframe>; pointer-events-none so it's
+              purely decorative — no hover/click ever reaches it, no controls */}
+          <div ref={holderRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
           {/* very subtle premium darkening */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/25 via-transparent to-navy-950/10" />
-
-          {/* full-cover blocker so no YouTube UI/suggestions can ever surface;
-              also acts as the play/pause affordance */}
-          <button
-            aria-label={playing ? "Pause video" : "Play video"}
-            onClick={() => (playing ? playerRef.current?.pauseVideo?.() : manualPlay())}
-            className="absolute inset-0 h-full w-full cursor-default"
-          />
-
-          {/* minimal centered play button, appears only if autoplay didn't start */}
-          {showFallback && (
-            <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow-2xl backdrop-blur transition-transform duration-300 group-hover:scale-105">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M8 5v14l11-7z" fill="#0c1220" />
-              </svg>
-            </span>
-          )}
         </div>
       </div>
     </section>
