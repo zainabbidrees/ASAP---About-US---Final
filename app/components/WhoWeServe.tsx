@@ -168,69 +168,51 @@ export default function WhoWeServe() {
             />
           </div>
 
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-8 flex items-center justify-between">
             <span className="float-slow-delay inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-navy-950/80 px-3 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
               ▾ Subsea &middot; &minus;300m
             </span>
+            <div className="relative mx-6 h-px flex-1 overflow-hidden">
+              <div className="grow-bar h-full w-full origin-center bg-gradient-to-r from-transparent via-blue/60 to-transparent" />
+              <span className="rail-pulse" />
+            </div>
             <span className="float-slow inline-flex items-center gap-1.5 rounded-full bg-blue px-3 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.9)]">
               Orbit &middot; 550km ▴
             </span>
           </div>
 
-          <div className="relative h-7">
-            <div className="pointer-events-none absolute inset-x-3 top-1/2 h-px -translate-y-1/2 overflow-hidden">
-              <div className="grow-bar h-full w-full origin-left bg-gradient-to-r from-white/15 via-blue to-blue" />
-              <span className="rail-pulse" />
-            </div>
-            <div className="relative grid h-full grid-cols-6">
-              {VERTICALS.map((v, i) => (
-                <div key={v.label} className="flex items-center justify-center">
-                  <span
-                    className="rail-dot relative flex h-2.5 w-2.5 items-center justify-center rounded-full border-2 border-blue bg-white"
-                    style={{ "--rs": `${i * 5}%` } as React.CSSProperties}
-                  >
-                    <span
-                      className="rail-dot-chase pointer-events-none absolute inset-0 rounded-full bg-blue"
-                      style={{ animationDelay: `${((i + 0.5) / VERTICALS.length) * 3.2}s` }}
-                    />
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-6 gap-3">
+          <div className="grid grid-cols-3 gap-5">
             {VERTICALS.map((v, i) => (
               <div
                 key={v.label}
                 onMouseMove={handleCardTilt}
                 onMouseLeave={resetCardTilt}
-                className="stat-pop group flex flex-col items-center rounded-2xl border border-white/10 bg-navy-950/70 px-3 py-5 text-center shadow-lg shadow-black/30 backdrop-blur-md will-change-transform hover:border-blue/40 hover:bg-navy-900/80 hover:shadow-[0_24px_50px_-20px_rgba(37,99,235,0.55)]"
+                className="stat-pop group relative flex flex-col items-start rounded-2xl border border-white/10 bg-navy-950/60 p-6 shadow-lg shadow-black/20 backdrop-blur-md will-change-transform hover:border-blue/30 hover:bg-navy-900/70 hover:shadow-[0_24px_50px_-20px_rgba(37,99,235,0.4)]"
                 style={
                   {
-                    "--rs": `${i * 4}%`,
-                    transition: "transform 150ms ease-out, border-color 300ms, background-color 300ms, box-shadow 300ms ease-out",
+                    "--rs": `${i * 3}%`,
+                    transition: "transform 200ms ease-out, border-color 300ms, background-color 300ms, box-shadow 300ms ease-out",
                   } as React.CSSProperties
                 }
               >
-                {/* cursor-tracking spotlight */}
+                {/* cursor-tracking spotlight, kept subtle so the card content stays the focus */}
                 <span
                   className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
                     background:
-                      "radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,0.22), transparent 70%)",
+                      "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,0.14), transparent 70%)",
                   }}
                 />
-                <span className="relative flex h-11 w-11 items-center justify-center">
-                  <span className="pointer-events-none absolute inset-0 rounded-xl bg-blue/0 blur-lg transition-all duration-500 group-hover:bg-blue/50" />
-                  <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-blue text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-blue">
-                    {v.icon}
-                  </span>
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-blue/15 text-blue transition-all duration-300 group-hover:bg-blue group-hover:text-white">
+                  {v.icon}
                 </span>
-                <p className="font-display relative mt-3 text-[14px] font-medium leading-tight text-white">
+                <p className="font-display relative mt-4 text-[16px] font-medium leading-tight text-white">
                   {v.label}
                 </p>
-                <span className="relative mt-3 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-wide text-blue transition-transform duration-300 group-hover:scale-105">
+                <p className="relative mt-2 text-[13px] leading-relaxed text-muted-dk">
+                  {v.copy}
+                </p>
+                <span className="relative mt-4 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-wide text-blue">
                   {v.tag}
                 </span>
               </div>
@@ -251,7 +233,8 @@ export default function WhoWeServe() {
               </span>
               <div>
                 <p className="font-display text-[15px] font-medium text-white">{v.label}</p>
-                <span className="mt-2 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-blue">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-dk">{v.copy}</p>
+                <span className="mt-2.5 inline-block rounded-full bg-blue-050 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-blue">
                   {v.tag}
                 </span>
               </div>
